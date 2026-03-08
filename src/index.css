@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 270 25% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 270 25% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 25% 20%;
+
+    --primary: 270 50% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 30% 96%;
+    --secondary-foreground: 270 25% 20%;
+
+    --muted: 270 15% 95%;
+    --muted-foreground: 270 10% 50%;
+
+    --accent: 270 50% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 349 89% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 37 91% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 270 15% 92%;
+    --input: 270 15% 92%;
+    --ring: 270 50% 55%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 270 50% 55%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 270 50% 55%;
+    --sidebar-accent: 270 45% 48%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 270 40% 48%;
+    --sidebar-ring: 0 0% 100%;
+
+    --shadow-card: 0 1px 3px 0 hsla(270, 50%, 55%, 0.04), 0 4px 16px -2px hsla(270, 50%, 55%, 0.06);
+    --shadow-card-hover: 0 4px 24px -4px hsla(270, 50%, 55%, 0.12);
+    --gradient-primary: linear-gradient(135deg, hsl(270, 50%, 55%), hsl(290, 50%, 60%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', sans-serif;
+  }
+}
+
+@layer utilities {
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-shadow-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  /* Fade up */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.5s ease-out both;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fade-up 0.5s ease-out 0.1s both;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fade-up 0.5s ease-out 0.2s both;
+  }
+
+  .animate-fade-up-delay-3 {
+    animation: fade-up 0.5s ease-out 0.3s both;
+  }
+
+  /* Fade in */
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out both;
+  }
+
+  /* Scale in */
+  @keyframes scale-in {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.25s ease-out both;
+  }
+
+  /* Slide in right (for sidebar) */
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.3s ease-out both;
+  }
+
+  /* NFC glow */
+  @keyframes nfc-glow {
+    0%, 100% { box-shadow: 0 0 20px hsla(var(--success), 0.3); }
+    50% { box-shadow: 0 0 40px hsla(var(--success), 0.6), 0 0 80px hsla(var(--success), 0.3); }
+  }
+
+  .nfc-glow {
+    animation: nfc-glow 1.5s ease-in-out infinite;
+  }
+
+  /* Hover scale */
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-[1.02];
+  }
+
+  /* Hover lift (card) */
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Pulse dot */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .animate-pulse-dot {
+    animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes bell-shake {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(14deg); }
+    30% { transform: rotate(-12deg); }
+    45% { transform: rotate(10deg); }
+    60% { transform: rotate(-8deg); }
+    75% { transform: rotate(4deg); }
+    90% { transform: rotate(-2deg); }
+  }
+
+  .animate-bell-shake {
+    animation: bell-shake 0.6s ease-in-out;
+    transform-origin: top center;
+  }
+}
