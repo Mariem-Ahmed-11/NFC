@@ -1,5 +1,5 @@
 import { Outlet, NavLink, useLocation } from "react-router-dom";
-import { CalendarDays, BarChart3, Bell, Clock, Search, GraduationCap, Radio, Monitor, Brain, Award, MapPin, PlayCircle, Lightbulb, ShieldAlert, MessageSquare, Trophy, UserMinus, Menu, X } from "lucide-react";
+import { CalendarDays, BarChart3, Bell, Clock, Search, GraduationCap, Radio, Monitor, Brain, Award, MapPin, PlayCircle, Lightbulb, ShieldAlert, MessageSquare, Trophy, UserMinus, Menu, X, LogOut } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import NotificationPanel from "@/components/NotificationPanel";
@@ -27,7 +27,7 @@ function getGreeting() {
   return h < 12 ? "صباح الخير" : "مساء الخير";
 }
 
-export default function DashboardLayout() {
+export default function DashboardLayout({ onLogout }: { onLogout?: () => void }) {
   const location = useLocation();
   const [time, setTime] = useState(new Date());
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -81,12 +81,23 @@ export default function DashboardLayout() {
       </ScrollArea>
 
       <div className="border-t border-primary-foreground/10 px-4 py-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-foreground/20 text-sm font-bold">م</div>
-          <div>
-            <p className="text-sm font-semibold">مدير النظام</p>
-            <p className="text-xs opacity-60">admin@school.sa</p>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-foreground/20 text-sm font-bold">م</div>
+            <div>
+              <p className="text-sm font-semibold">مدير النظام</p>
+              <p className="text-xs opacity-60">admin@school.sa</p>
+            </div>
           </div>
+          {onLogout && (
+            <button
+              onClick={onLogout}
+              className="rounded-lg p-2 hover:bg-primary-foreground/10 transition-colors opacity-70 hover:opacity-100"
+              title="تسجيل الخروج"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          )}
         </div>
       </div>
     </>

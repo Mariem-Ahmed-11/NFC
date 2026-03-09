@@ -21,8 +21,43 @@ import EmergencyMode from "./pages/EmergencyMode";
 import ParentNotifications from "./pages/ParentNotifications";
 import Gamification from "./pages/Gamification";
 import NotFound from "./pages/NotFound";
+import Login from "./pages/Login";
+import { useAuth } from "./hooks/use-auth";
 
 const queryClient = new QueryClient();
+
+const AppRoutes = () => {
+  const { isAuthenticated, login, logout } = useAuth();
+
+  if (!isAuthenticated) {
+    return <Login onLogin={login} />;
+  }
+
+  return (
+    <Routes>
+      <Route element={<DashboardLayout onLogout={logout} />}>
+        <Route path="/" element={<Navigate to="/today" replace />} />
+        <Route path="/today" element={<TodayAttendance />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/analytics" element={<Analytics />} />
+        <Route path="/monitor" element={<LiveMonitor />} />
+        <Route path="/notifications" element={<AbsenceNotifications />} />
+        <Route path="/student/:studentId" element={<StudentProfile />} />
+        <Route path="/prediction" element={<AbsencePrediction />} />
+        <Route path="/absence-scan" element={<LiveAbsenceScan />} />
+        <Route path="/behavior" element={<BehaviorScore />} />
+        <Route path="/school-map" element={<SchoolMap />} />
+        <Route path="/replay" element={<AttendanceReplay />} />
+        <Route path="/insights" element={<SmartInsights />} />
+        <Route path="/emergency" element={<EmergencyMode />} />
+        <Route path="/parent-notify" element={<ParentNotifications />} />
+        <Route path="/gamification" element={<Gamification />} />
+      </Route>
+      <Route path="/live-screen" element={<LiveScreen />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -30,28 +65,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route element={<DashboardLayout />}>
-            <Route path="/" element={<Navigate to="/today" replace />} />
-            <Route path="/today" element={<TodayAttendance />} />
-            <Route path="/history" element={<History />} />
-            <Route path="/analytics" element={<Analytics />} />
-            <Route path="/monitor" element={<LiveMonitor />} />
-            <Route path="/notifications" element={<AbsenceNotifications />} />
-            <Route path="/student/:studentId" element={<StudentProfile />} />
-            <Route path="/prediction" element={<AbsencePrediction />} />
-            <Route path="/absence-scan" element={<LiveAbsenceScan />} />
-            <Route path="/behavior" element={<BehaviorScore />} />
-            <Route path="/school-map" element={<SchoolMap />} />
-            <Route path="/replay" element={<AttendanceReplay />} />
-            <Route path="/insights" element={<SmartInsights />} />
-            <Route path="/emergency" element={<EmergencyMode />} />
-            <Route path="/parent-notify" element={<ParentNotifications />} />
-            <Route path="/gamification" element={<Gamification />} />
-          </Route>
-          <Route path="/live-screen" element={<LiveScreen />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AppRoutes />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
